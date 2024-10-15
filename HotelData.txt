@@ -1,0 +1,5 @@
+Aleja Gwiazd, Porzeczkowa, 25, 5, Gliwice, Polska, 48-100
+Promenada, Porzeczkowa, 27, 3, Gliwice, Polska, 48-100
+Luxior, Porzeczkowa, 30, 17, Gliwice, Polska, 48-100
+Skok w przyszłość, Porzeczkowa, 19, 6, Gliwice, Polska, 48-100
+Promenada, Porzeczkowa, 27, 3, Gliwice, Polska, 48-100
