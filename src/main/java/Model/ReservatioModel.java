@@ -4,6 +4,7 @@ package Model;
  *
  * @author miksawero
  */
+
 public class ReservatioModel {
     
     public static int count;

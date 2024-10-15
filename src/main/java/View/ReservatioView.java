@@ -7,6 +7,7 @@ import Model.ReservatioModelList;
  *
  * @author miksawero
  */
+
 public class ReservatioView {
     
     public void ViewHotelInfo(ReservatioModel hotel){
@@ -20,9 +21,6 @@ public class ReservatioView {
     }
     
     public void ViewAllHotels(ReservatioModelList hotelList){
-        for(int i = 0; i < hotelList.getHotelList().size(); i++){
-           ViewHotelInfo(hotelList.getHotelList().get(i));
-        }
     }
     
 }
