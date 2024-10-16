@@ -1,4 +1,4 @@
-package Model;
+package pl.polsl.lab.ms306698.reservatio.model;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
@@ -16,16 +16,25 @@ public class ReservatioModelList {
     public static ArrayList<ReservatioModel> hotelList = new ArrayList<>();
 
     public void setHotelList(String filename){
-
-        ArrayList<String[]> hotel_data = new ArrayList<>();
-        
         FileReader file_reader = null;
         try {
             file_reader = new FileReader(filename);
         } catch (FileNotFoundException ex) {
             Logger.getLogger(ReservatioModelList.class.getName()).log(Level.SEVERE, null, ex);
         }
-        Scanner input = new Scanner(file_reader);
+        scanForHotels(file_reader);
+    }
+
+    public ArrayList<ReservatioModel> getHotelList() {
+        return this.hotelList;
+    }
+    
+    public void addToHotelList(ReservatioModel hotel){
+        this.hotelList.add(hotel);
+    }
+    
+    private void scanForHotels(FileReader reader){
+    Scanner input = new Scanner(reader);
         /*("Aleja Gwiazd", 
             "Porzeczkowa",
            "25", "5",
@@ -47,13 +56,5 @@ public class ReservatioModelList {
                     apartment_number, city, country, postal_code);
             this.addToHotelList(a);
         }
-    }
-
-    public ArrayList<ReservatioModel> getHotelList(ArrayList<ReservatioModel> hotelList) {
-        return hotelList;
-    }
-    
-    public void addToHotelList(ReservatioModel hotel){
-        this.hotelList.add(hotel);
     }
 };

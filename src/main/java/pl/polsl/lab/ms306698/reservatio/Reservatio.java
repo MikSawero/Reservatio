@@ -1,8 +1,8 @@
-package main;
+package pl.polsl.lab.ms306698.reservatio;
 
-import Model.ReservatioModel;
-import Model.ReservatioModelList;
-import View.ReservatioView;
+
+import pl.polsl.lab.ms306698.reservatio.view.ReservatioView;
+import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.util.ArrayList;
@@ -22,7 +22,11 @@ public class Reservatio {
                 
         ReservatioModelList hotelList = new ReservatioModelList();
         
-        mainView.ViewAllHotels(hotelList);
+        hotelList.setHotelList("HotelData.txt");
+        
+        mainView.ViewHotelInfo(hotelList.getHotelList().get(1));
+        
+        System.out.println("Hello World");
         
                                                       
     }

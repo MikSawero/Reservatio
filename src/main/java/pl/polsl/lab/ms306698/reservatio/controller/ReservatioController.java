@@ -1,7 +1,7 @@
-package Controller;
+package pl.polsl.lab.ms306698.reservatio.controller;
 
-import Model.*;
-import View.ReservatioView;
+import pl.polsl.lab.ms306698.reservatio.model.ReservatioModel;
+import pl.polsl.lab.ms306698.reservatio.view.ReservatioView;
 
 /**
  *

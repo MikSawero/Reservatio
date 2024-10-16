@@ -1,4 +1,4 @@
-package Model;
+package pl.polsl.lab.ms306698.reservatio.model;
 
 /**
  *

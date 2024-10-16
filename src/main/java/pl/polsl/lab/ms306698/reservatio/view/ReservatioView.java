@@ -1,7 +1,7 @@
-package View;
+package pl.polsl.lab.ms306698.reservatio.view;
 
-import Model.ReservatioModel;
-import Model.ReservatioModelList;
+import pl.polsl.lab.ms306698.reservatio.model.ReservatioModel;
+import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
 
 /**
  *
