@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package pl.polsl.lab.ms306698.reservatio.controller;
 
 
@@ -14,28 +11,46 @@ import pl.polsl.lab.ms306698.reservatio.view.ReservatioView;
  *
  * @author sawic
  */
-class ReservatioController {
+public class ReservatioController {
         private ReservatioModel model;
         private ReservatioModelList model_list;
         private ReservatioView view;
         
         
-        public ReservatioController(String filename){
+        public ReservatioController(String filename) throws FileNotFound{
             this.model = model;
-            this.model_list = model_list;
-            this.view = view;
+            this.model_list = new ReservatioModelList(filename);
+            this.view = new ReservatioView();
+            this.processUserInput();
+            
         };
         
-        public void processUserInput(int user_input){
-            
-            while(true)
+        public void processUserInput(){
+            boolean exit = false;
+            int user_input = 10;
+            view.displayUserMessage("Welcome to Reservatio!\n");
+            while(!exit)
             {
                 switch(user_input){
+                    default:
+                        
+                        view.displayInputOptionsMessage();
+                        user_input = view.getUserInput();
+                        break;
                     case 1:
-                        view.displayUserMessage("Choose hotel index from 1 to 5");
-                        model_list.getHotel(view.getHotelIndex());
-                      
+                        view.displayUserMessage("Choose hotel index from 1 to 5\n");
+                        ReservatioModel chosen_hotel = model_list.getHotel(view.getUserInput() - 1);
+                        view.ViewHotelInfo(chosen_hotel);
+                        user_input = 215521;
+                        break;
+                    case 2:
+                        view.ViewAllHotels(model_list);
+                        user_input = 21521;
+                        break;
+                    case 3:
+                        exit = true;
                 }
+                view.displayUserMessage("What else would you like to do?\n");
             }
         }
 }

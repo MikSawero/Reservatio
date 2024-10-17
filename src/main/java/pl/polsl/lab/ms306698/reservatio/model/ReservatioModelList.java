@@ -17,7 +17,7 @@ public class ReservatioModelList {
         setHotelList(filename);
     }
     
-    public void setHotelList(String filename)throws FileNotFound{
+    public void setHotelList(String filename) throws FileNotFound{
         Scanner scanner = new Scanner(System.in);
         FileReader file_reader = null;
         while(true){

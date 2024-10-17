@@ -22,16 +22,27 @@ public class ReservatioView {
     }
     
     public void ViewAllHotels(ReservatioModelList hotelList){
+        for(int i = 0; i < hotelList.getHotelList().size(); i++){
+            System.out.println();
+            this.ViewHotelInfo(hotelList.getHotel(i));
+            System.out.println();
+        }
     }
     
     public void displayUserMessage(String message){
         System.out.print(message);
     }
     
-    public int getHotelIndex()
+    public void displayInputOptionsMessage(){
+        this.displayUserMessage("Choose your option:\n");
+        this.displayUserMessage("1.Search for certain Hotel\n");
+        this.displayUserMessage("2.View all hotels\n");
+        this.displayUserMessage("3.Exit program\n");
+    }
+    public int getUserInput()
     {
-        Scanner hotel_index = new Scanner(System.in);
+        Scanner user_choice = new Scanner(System.in);
         
-        return Integer.parseInt(hotel_index.nextLine());
+        return Integer.parseInt(user_choice.nextLine());
     }
 }

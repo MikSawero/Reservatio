@@ -11,5 +11,8 @@ import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
  * @author miksawero
  */
 public class Reservatio {
-    ReservatioController controller = new ReservatioController();
+    public static void main(String args[]) throws FileNotFound{
+        String input_file_name = args[0];
+        ReservatioController controller = new ReservatioController(input_file_name);
+    }
 }
