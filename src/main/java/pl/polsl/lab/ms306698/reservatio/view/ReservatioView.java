@@ -1,5 +1,6 @@
 package pl.polsl.lab.ms306698.reservatio.view;
 
+import java.util.Scanner;
 import pl.polsl.lab.ms306698.reservatio.model.ReservatioModel;
 import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
 
@@ -10,7 +11,7 @@ import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
 
 public class ReservatioView {
     
-    public void ViewHotelInfo(ReservatioModel){
+    public void ViewHotelInfo(ReservatioModel hotel){
         System.out.println("Hotel ID: " + hotel.getIndex());
         System.out.println("Hotel Name: " + hotel.getHotelName());
         System.out.println("Street: " + hotel.getStreet() + " " 
@@ -23,4 +24,14 @@ public class ReservatioView {
     public void ViewAllHotels(ReservatioModelList hotelList){
     }
     
+    public void displayUserMessage(String message){
+        System.out.print(message);
+    }
+    
+    public int getHotelIndex()
+    {
+        Scanner hotel_index = new Scanner(System.in);
+        
+        return Integer.parseInt(hotel_index.nextLine());
+    }
 }

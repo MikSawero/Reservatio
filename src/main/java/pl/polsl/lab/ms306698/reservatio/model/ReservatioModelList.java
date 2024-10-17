@@ -25,16 +25,19 @@ public class ReservatioModelList {
                 file_reader = new FileReader(filename);
                 break;
             } catch (java.io.FileNotFoundException e) {
-                System.out.println("Nie znaleziono podanego pliku: " + filename);
-                System.out.println("Podaj poprawną nazwę pliku: ");
+                
                 filename = scanner.nextLine();
             }
-            scanForHotels(file_reader);
         }
+        scanForHotels(file_reader);
     }
 
     public ArrayList<ReservatioModel> getHotelList() {
         return this.hotelList;
+    }
+    
+    public ReservatioModel getHotel(int index){
+        return hotelList.get(index);
     }
     
     public void addToHotelList(ReservatioModel hotel){
