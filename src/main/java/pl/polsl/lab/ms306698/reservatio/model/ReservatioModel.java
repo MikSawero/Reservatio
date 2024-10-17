@@ -8,38 +8,38 @@ package pl.polsl.lab.ms306698.reservatio.model;
 public class ReservatioModel {
     
     public static int count;
-    private String hotelName;
+    private String hotel_name;
     private String street;
     private String town;
     private String country;
-    private String postalCode;
-    private String homeNumber;
-    private String apartmentNumber;
+    private String postal_code;
+    private String home_number;
+    private String apartment_number;
     public int index;
     
-    public ReservatioModel(String givenHotelName, String givenStreet,
-                    String givenHomeNumber,
-                    String givenApartmentNumber,
-                    String givenTown,
-                    String givenCountry,
-                    String givenPostalCode)
+    public ReservatioModel(String hotel_name, String street,
+                    String home_number,
+                    String apartment_number,
+                    String town,
+                    String country,
+                    String postal_code)
     {
-        this.setHotelName(givenHotelName);
-        this.setStreet(givenStreet);
-        this.setHomeNumber(givenHomeNumber);
-        this.setApartmentNumber(givenApartmentNumber);
-        this.setTown(givenTown);
-        this.setCountry(givenCountry);
-        this.setPostalCode(givenPostalCode);
+        this.setHotelName(hotel_name);
+        this.setStreet(street);
+        this.setHomeNumber(home_number);
+        this.setApartmentNumber(apartment_number);
+        this.setTown(town);
+        this.setCountry(country);
+        this.setPostalCode(postal_code);
         ReservatioModel.count++;
         this.index = ReservatioModel.count;
     }
     public String getHotelName() {
-        return hotelName;
+        return hotel_name;
     }
 
-    public void setHotelName(String hotelName) {
-        this.hotelName = hotelName;
+    public void setHotelName(String hotel_name) {
+        this.hotel_name = hotel_name;
     }
 
     public String getStreet() {
@@ -75,27 +75,27 @@ public class ReservatioModel {
     }
 
     public String getPostalCode() {
-        return postalCode;
+        return postal_code;
     }
 
-    public void setPostalCode(String postalCode) {
-        this.postalCode = postalCode;
+    public void setPostalCode(String postal_code) {
+        this.postal_code = postal_code;
     }
 
     public String getHomeNumber() {
-        return homeNumber;
+        return home_number;
     }
 
-    public void setHomeNumber(String homeNumber) {
-        this.homeNumber = homeNumber;
+    public void setHomeNumber(String home_number) {
+        this.home_number = home_number;
     }
 
     public String getApartmentNumber() {
-        return apartmentNumber;
+        return apartment_number;
     }
 
-    public void setApartmentNumber(String apartmentNumber) {
-        this.apartmentNumber = apartmentNumber;
+    public void setApartmentNumber(String apartment_number) {
+        this.apartment_number = apartment_number;
     }
     
 }

@@ -1,9 +1,10 @@
 package pl.polsl.lab.ms306698.reservatio.model;
 
-import pl.polsl.lab.ms306698.reservatio.exceptions.FileNotFound;
+import pl.polsl.lab.ms306698.reservatio.exceptions.FileNotFoundException;
 import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.Scanner;
+import pl.polsl.lab.ms306698.reservatio.exceptions.IndexOutOfRangeException;
 
 
 /**
@@ -12,12 +13,13 @@ import java.util.Scanner;
  */
 public class ReservatioModelList {
     public static ArrayList<ReservatioModel> hotelList = new ArrayList<>();
+    public int totalHotels = 0;
 
-    public ReservatioModelList(String filename) throws FileNotFound{
+    public ReservatioModelList(String filename){
         setHotelList(filename);
     }
     
-    public void setHotelList(String filename) throws FileNotFound{
+    public void setHotelList(String filename){
         Scanner scanner = new Scanner(System.in);
         FileReader file_reader = null;
         while(true){
@@ -25,23 +27,20 @@ public class ReservatioModelList {
                 file_reader = new FileReader(filename);
                 break;
             } catch (java.io.FileNotFoundException e) {
-                
+                System.out.println("Couldn`t find file. Try again: ");
                 filename = scanner.nextLine();
             }
         }
         scanForHotels(file_reader);
     }
-
-    public ArrayList<ReservatioModel> getHotelList() {
-        return this.hotelList;
-    }
     
-    public ReservatioModel getHotel(int index){
+    public ReservatioModel getHotel(int index) throws IndexOutOfRangeException {
         return hotelList.get(index);
     }
     
     public void addToHotelList(ReservatioModel hotel){
         this.hotelList.add(hotel);
+        totalHotels++;
     }
     
     private void scanForHotels(FileReader reader){
@@ -67,5 +66,13 @@ public class ReservatioModelList {
                     apartment_number, city, country, postal_code);
             this.addToHotelList(a);
         }
+    }
+
+    public ArrayList<ReservatioModel> getHotelList() {
+         return hotelList;
+    }
+    
+    public int getTotalHotels(){
+        return totalHotels;
     }
 };

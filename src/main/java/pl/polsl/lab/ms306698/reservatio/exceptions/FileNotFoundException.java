@@ -8,6 +8,6 @@ package pl.polsl.lab.ms306698.reservatio.exceptions;
  *
  * @author sawic
  */
-public class WrongInput extends Exception{
+public class FileNotFoundException extends Exception{
     
 }

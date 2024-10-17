@@ -1,6 +1,7 @@
 package pl.polsl.lab.ms306698.reservatio.view;
 
 import java.util.Scanner;
+import pl.polsl.lab.ms306698.reservatio.exceptions.IndexOutOfRangeException;
 import pl.polsl.lab.ms306698.reservatio.model.ReservatioModel;
 import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
 
@@ -21,10 +22,15 @@ public class ReservatioView {
         System.out.println("Country: " + hotel.getCountry());
     }
     
-    public void ViewAllHotels(ReservatioModelList hotelList){
-        for(int i = 0; i < hotelList.getHotelList().size(); i++){
+    public void viewAllHotels(ReservatioModelList hotelList){
+        for(int i = 0; i < hotelList.getTotalHotels(); i++){
             System.out.println();
-            this.ViewHotelInfo(hotelList.getHotel(i));
+            try{
+                this.ViewHotelInfo(hotelList.getHotel(i));
+            }
+            catch(IndexOutOfRangeException e){
+                System.out.println("Something went wrong...");
+            }
             System.out.println();
         }
     }
