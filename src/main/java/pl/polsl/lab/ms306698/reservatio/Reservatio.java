@@ -1,14 +1,9 @@
 package pl.polsl.lab.ms306698.reservatio;
 
 
+import pl.polsl.lab.ms306698.reservatio.exceptions.FileNotFound;
 import pl.polsl.lab.ms306698.reservatio.view.ReservatioView;
 import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.util.ArrayList;
-import java.util.Scanner;
-
-import java.util.Vector;
 
 /**
  *
@@ -16,13 +11,11 @@ import java.util.Vector;
  */
 public class Reservatio {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFound {
         
         ReservatioView mainView = new ReservatioView();
-                
-        ReservatioModelList hotelList = new ReservatioModelList();
-        
-        hotelList.setHotelList("HotelData.txt");
+                String first_argument = args[0];
+        ReservatioModelList hotelList = new ReservatioModelList(first_argument);
         
         mainView.ViewHotelInfo(hotelList.getHotelList().get(1));
         

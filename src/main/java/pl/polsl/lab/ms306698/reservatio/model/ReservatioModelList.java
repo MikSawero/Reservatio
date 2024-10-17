@@ -1,11 +1,9 @@
 package pl.polsl.lab.ms306698.reservatio.model;
 
-import java.io.FileNotFoundException;
+import pl.polsl.lab.ms306698.reservatio.exceptions.FileNotFound;
 import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 
 /**
@@ -15,14 +13,24 @@ import java.util.logging.Logger;
 public class ReservatioModelList {
     public static ArrayList<ReservatioModel> hotelList = new ArrayList<>();
 
-    public void setHotelList(String filename){
+    public ReservatioModelList(String filename) throws FileNotFound{
+        setHotelList(filename);
+    }
+    
+    public void setHotelList(String filename)throws FileNotFound{
+        Scanner scanner = new Scanner(System.in);
         FileReader file_reader = null;
-        try {
-            file_reader = new FileReader(filename);
-        } catch (FileNotFoundException ex) {
-            Logger.getLogger(ReservatioModelList.class.getName()).log(Level.SEVERE, null, ex);
+        while(true){
+            try {
+                file_reader = new FileReader(filename);
+                break;
+            } catch (java.io.FileNotFoundException e) {
+                System.out.println("Nie znaleziono podanego pliku: " + filename);
+                System.out.println("Podaj poprawną nazwę pliku: ");
+                filename = scanner.nextLine();
+            }
+            scanForHotels(file_reader);
         }
-        scanForHotels(file_reader);
     }
 
     public ArrayList<ReservatioModel> getHotelList() {

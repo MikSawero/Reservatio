@@ -10,7 +10,7 @@ import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
 
 public class ReservatioView {
     
-    public void ViewHotelInfo(ReservatioModel hotel){
+    public void ViewHotelInfo(ReservatioModel){
         System.out.println("Hotel ID: " + hotel.getIndex());
         System.out.println("Hotel Name: " + hotel.getHotelName());
         System.out.println("Street: " + hotel.getStreet() + " " 
