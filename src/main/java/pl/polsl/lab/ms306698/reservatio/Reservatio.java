@@ -1,18 +1,31 @@
 package pl.polsl.lab.ms306698.reservatio;
 
-
 import pl.polsl.lab.ms306698.reservatio.controller.ReservatioController;
 import pl.polsl.lab.ms306698.reservatio.exceptions.FileNotFoundException;
 import pl.polsl.lab.ms306698.reservatio.view.ReservatioView;
 import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
 
 /**
- *
- * @author miksawero
+ * The main class of the Reservatio application.
+ * This class initializes the application and starts the program by creating a controller.
+ * The program expects a file name as a command-line argument, which contains hotel data.
+ * 
+ * @author ms306698
  */
 public class Reservatio {
-    public static void main(String args[]){
+    
+    /**
+     * The main method that serves as the entry point for the Reservatio application.
+     * It accepts a command-line argument for the input file name containing hotel data.
+     * The controller is then initialized with the specified file name to start the program.
+     * 
+     * @param args command-line arguments where the first argument is the input file name
+     */
+    public static void main(String args[]) {
+        // Get the input file name from the command-line arguments
         String input_file_name = args[0];
+        
+        // Create a new ReservatioController with the specified input file
         ReservatioController controller = new ReservatioController(input_file_name);
     }
 }

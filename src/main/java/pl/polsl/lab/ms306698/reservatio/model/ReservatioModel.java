@@ -1,101 +1,228 @@
 package pl.polsl.lab.ms306698.reservatio.model;
 
 /**
- *
- * @author miksawero
+ * Represents a hotel reservation model containing details about a hotel.
+ * This class includes hotel information such as the name, address, and
+ * apartment details.
+ * The {@code count} field keeps track of the total number of hotel instances.
+ * Each instance has a unique index based on the creation order.
+ * 
+ * @author ms306698
  */
-
 public class ReservatioModel {
     
+    /**
+     * Static counter to keep track of the number of hotels created.
+     */
     public static int count;
-    private String hotel_name;
+    
+    /**
+     * The name of the hotel.
+     */
+    private String hotelName;
+    
+    /**
+     * The street where the hotel is located.
+     */
     private String street;
+    
+    /**
+     * The town where the hotel is located.
+     */
     private String town;
+    
+    /**
+     * The country where the hotel is located.
+     */
     private String country;
-    private String postal_code;
-    private String home_number;
-    private String apartment_number;
+    
+    /**
+     * The postal code for the hotel's location.
+     */
+    private String postalCode;
+    
+    /**
+     * The home number for the hotel's address.
+     */
+    private String homeNumber;
+    
+    /**
+     * The apartment number for the hotel's address, if applicable.
+     */
+    private String apartmentNumber;
+    
+    /**
+     * The unique index of the hotel, assigned based on the order of creation.
+     */
     public int index;
     
-    public ReservatioModel(String hotel_name, String street,
-                    String home_number,
-                    String apartment_number,
-                    String town,
-                    String country,
-                    String postal_code)
-    {
-        this.setHotelName(hotel_name);
+    /**
+     * Constructs a new {@code ReservatioModel} with the specified details.
+     * Increments the static {@code count} and assigns a unique index to this instance.
+     * 
+     * @param hotelName the name of the hotel
+     * @param street the street where the hotel is located
+     * @param homeNumber the home number of the hotel
+     * @param apartmentNumber the apartment number of the hotel, if applicable
+     * @param town the town where the hotel is located
+     * @param country the country where the hotel is located
+     * @param postalCode the postal code of the hotel's location
+     */
+    public ReservatioModel(String hotelName, String street,
+                           String homeNumber, String apartmentNumber,
+                           String town, String country, String postalCode) {
+        this.setHotelName(hotelName);
         this.setStreet(street);
-        this.setHomeNumber(home_number);
-        this.setApartmentNumber(apartment_number);
+        this.setHomeNumber(homeNumber);
+        this.setApartmentNumber(apartmentNumber);
         this.setTown(town);
         this.setCountry(country);
-        this.setPostalCode(postal_code);
+        this.setPostalCode(postalCode);
         ReservatioModel.count++;
         this.index = ReservatioModel.count;
     }
+    
+    /**
+     * Gets the name of the hotel.
+     * 
+     * @return the hotel name
+     */
     public String getHotelName() {
-        return hotel_name;
+        return hotelName;
     }
 
-    public void setHotelName(String hotel_name) {
-        this.hotel_name = hotel_name;
+    /**
+     * Sets the name of the hotel.
+     * 
+     * @param hotelName the name to set for the hotel
+     */
+    public void setHotelName(String hotelName) {
+        this.hotelName = hotelName;
     }
 
+    /**
+     * Gets the street where the hotel is located.
+     * 
+     * @return the hotel's street
+     */
     public String getStreet() {
         return street;
     }
 
-    public int getIndex() {
-        return index;
-    }
-
-    public void setIndex(int index) {
-        this.index = index;
-    }
-
+    /**
+     * Sets the street for the hotel.
+     * 
+     * @param street the street to set for the hotel
+     */
     public void setStreet(String street) {
         this.street = street;
     }
 
+    /**
+     * Gets the town where the hotel is located.
+     * 
+     * @return the town of the hotel
+     */
     public String getTown() {
         return town;
     }
 
+    /**
+     * Sets the town for the hotel.
+     * 
+     * @param town the town to set for the hotel
+     */
     public void setTown(String town) {
         this.town = town;
     }
 
+    /**
+     * Gets the country where the hotel is located.
+     * 
+     * @return the country of the hotel
+     */
     public String getCountry() {
         return country;
     }
 
+    /**
+     * Sets the country for the hotel.
+     * 
+     * @param country the country to set for the hotel
+     */
     public void setCountry(String country) {
         this.country = country;
     }
 
+    /**
+     * Gets the postal code for the hotel's location.
+     * 
+     * @return the postal code of the hotel
+     */
     public String getPostalCode() {
-        return postal_code;
+        return postalCode;
     }
 
-    public void setPostalCode(String postal_code) {
-        this.postal_code = postal_code;
+    /**
+     * Sets the postal code for the hotel.
+     * 
+     * @param postalCode the postal code to set for the hotel
+     */
+    public void setPostalCode(String postalCode) {
+        this.postalCode = postalCode;
     }
 
+    /**
+     * Gets the home number for the hotel's address.
+     * 
+     * @return the home number of the hotel
+     */
     public String getHomeNumber() {
-        return home_number;
+        return homeNumber;
     }
 
-    public void setHomeNumber(String home_number) {
-        this.home_number = home_number;
+    /**
+     * Sets the home number for the hotel.
+     * 
+     * @param homeNumber the home number to set for the hotel
+     */
+    public void setHomeNumber(String homeNumber) {
+        this.homeNumber = homeNumber;
     }
 
+    /**
+     * Gets the apartment number for the hotel's address.
+     * 
+     * @return the apartment number of the hotel
+     */
     public String getApartmentNumber() {
-        return apartment_number;
+        return apartmentNumber;
     }
 
-    public void setApartmentNumber(String apartment_number) {
-        this.apartment_number = apartment_number;
+    /**
+     * Sets the apartment number for the hotel.
+     * 
+     * @param apartmentNumber the apartment number to set for the hotel
+     */
+    public void setApartmentNumber(String apartmentNumber) {
+        this.apartmentNumber = apartmentNumber;
     }
-    
+
+    /**
+     * Gets the unique index of the hotel.
+     * 
+     * @return the index of the hotel
+     */
+    public int getIndex() {
+        return index;
+    }
+
+    /**
+     * Sets the unique index for the hotel.
+     * 
+     * @param index the index to set for the hotel
+     */
+    public void setIndex(int index) {
+        this.index = index;
+    }
 }

@@ -6,13 +6,22 @@ import pl.polsl.lab.ms306698.reservatio.model.ReservatioModel;
 import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
 
 /**
- *
- * @author miksawero
+ * Represents the view component in the MVC pattern for the Reservatio application.
+ * Responsible for displaying information to the user and retrieving user input.
+ * Provides methods to display hotel information, view all hotels, show messages,
+ * and interact with the user through the console.
+ * 
+ * @author ms306698
  */
-
 public class ReservatioView {
     
-    public void ViewHotelInfo(ReservatioModel hotel){
+    /**
+     * Displays detailed information about a specific hotel.
+     * 
+     * @param hotel the {@link ReservatioModel} object containing the hotel's information
+     */
+    public void ViewHotelInfo(ReservatioModel hotel) {
+        System.out.println();
         System.out.println("Hotel ID: " + hotel.getIndex());
         System.out.println("Hotel Name: " + hotel.getHotelName());
         System.out.println("Street: " + hotel.getStreet() + " " 
@@ -20,35 +29,68 @@ public class ReservatioView {
         System.out.println("Town: " + hotel.getTown());
         System.out.println("Postal Code: " + hotel.getPostalCode());
         System.out.println("Country: " + hotel.getCountry());
+        System.out.println();
     }
     
-    public void viewAllHotels(ReservatioModelList hotelList){
-        for(int i = 0; i < hotelList.getTotalHotels(); i++){
-            System.out.println();
-            try{
+    /**
+     * Displays information about all hotels in the provided hotel list.
+     * Iterates over the hotel list and calls {@link #ViewHotelInfo} for each hotel.
+     * 
+     * @param hotelList the list of hotels to be displayed
+     */
+    public void viewAllHotels(ReservatioModelList hotelList) {
+        for (int i = 0; i < hotelList.getTotalHotels(); i++) {
+            try {
                 this.ViewHotelInfo(hotelList.getHotel(i));
-            }
-            catch(IndexOutOfRangeException e){
+            } catch (IndexOutOfRangeException e) {
                 System.out.println("Something went wrong...");
             }
-            System.out.println();
         }
     }
     
-    public void displayUserMessage(String message){
+    /**
+     * Displays a specified message to the user.
+     * 
+     * @param message the message to be displayed
+     */
+    public void displayUserMessage(String message) {
         System.out.print(message);
     }
     
-    public void displayInputOptionsMessage(){
+    /**
+     * Displays the menu options for user input.
+     * Provides the available options for navigating the application.
+     */
+    public void displayInputOptionsMessage() {
         this.displayUserMessage("Choose your option:\n");
-        this.displayUserMessage("1.Search for certain Hotel\n");
-        this.displayUserMessage("2.View all hotels\n");
-        this.displayUserMessage("3.Exit program\n");
+        this.displayUserMessage("1. Search for a certain hotel\n");
+        this.displayUserMessage("2. View all hotels\n");
+        this.displayUserMessage("3. Exit program\n");
     }
-    public int getUserInput()
-    {
+    
+    /**
+     * Retrieves user input from the console.
+     * Reads a line from the user and parses it to an integer.
+     * 
+     * @return the user's input as an integer
+     * @throws NumberFormatException if the input is not a valid integer
+     */
+    public int getUserIntInput() {
         Scanner user_choice = new Scanner(System.in);
-        
         return Integer.parseInt(user_choice.nextLine());
+    }
+    
+    public String getUserStringInput(){
+        Scanner userStringInput = new Scanner(System.in);
+        return userStringInput.nextLine().toString();
+    }
+    
+    /**
+     * Clears the console screen by printing multiple newlines.
+     * This helps to create the effect of a cleared screen for the user.
+     */
+    public void clearUserScreen() {
+        System.out.print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+                + "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
     }
 }

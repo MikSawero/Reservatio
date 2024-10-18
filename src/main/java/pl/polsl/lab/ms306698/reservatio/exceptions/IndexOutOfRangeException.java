@@ -1,20 +1,41 @@
-
 package pl.polsl.lab.ms306698.reservatio.exceptions;
 
 /**
- *
- * @author sawic
+ * Exception thrown when an index is out of the expected range.
+ * This custom exception is used to signal an invalid index access
+ * within the application, such as when accessing a hotel list by index.
+ * It extends the standard {@link Exception} class.
+ * 
+ * This exception can be created with a default message, a custom message,
+ * or a custom message along with a cause.
+ * 
+ * @author ms306698
  */
-public class IndexOutOfRangeException extends Exception{
-    public IndexOutOfRangeException(){
+public class IndexOutOfRangeException extends Exception {
+
+    /**
+     * Constructs a new exception with the default message "Index out of range".
+     */
+    public IndexOutOfRangeException() {
         super("Index out of range");
     }
-    
-    public IndexOutOfRangeException(String message){
+
+    /**
+     * Constructs a new exception with a specified detail message.
+     * 
+     * @param message the detail message to be provided for this exception
+     */
+    public IndexOutOfRangeException(String message) {
         super(message);
     }
-    
-    public IndexOutOfRangeException(String message, Throwable cause){
+
+    /**
+     * Constructs a new exception with a specified detail message and cause.
+     * 
+     * @param message the detail message to be provided for this exception
+     * @param cause the cause of the exception, which can be used for debugging
+     */
+    public IndexOutOfRangeException(String message, Throwable cause) {
         super(message, cause);
     }
 }
