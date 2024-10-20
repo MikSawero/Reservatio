@@ -11,8 +11,13 @@ import pl.polsl.lab.ms306698.reservatio.view.ReservatioView;
  * Controller class responsible for handling user input and managing the interaction
  * between the model and the view in the Reservatio application.
  * It processes user input to perform operations like viewing hotels or searching by index.
+ * <p>
+ * This class connects the model and view, updating the view based on changes
+ * in the model or user input.
+ * </p>
  * 
  * @author ms306698
+ * @version 1.0
  */
 public class ReservatioController {
     

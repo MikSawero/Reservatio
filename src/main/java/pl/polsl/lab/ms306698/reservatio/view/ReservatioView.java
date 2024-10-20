@@ -10,8 +10,13 @@ import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
  * Responsible for displaying information to the user and retrieving user input.
  * Provides methods to display hotel information, view all hotels, show messages,
  * and interact with the user through the console.
+ * <p>
+ * This class facilitates the interaction with the user by managing the console
+ * input and output, providing feedback messages and displaying hotel information.
+ * </p>
  * 
  * @author ms306698
+ * @version 1.0
  */
 public class ReservatioView {
     

@@ -9,8 +9,13 @@ import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
  * The main class of the Reservatio application.
  * This class initializes the application and starts the program by creating a controller.
  * The program expects a file name as a command-line argument, which contains hotel data.
+ * <p>
+ * The application follows the MVC (Model-View-Controller) pattern, where this class acts
+ * as the entry point to start the controller with the specified data source.
+ * </p>
  * 
  * @author ms306698
+ * @version 1.0
  */
 public class Reservatio {
     

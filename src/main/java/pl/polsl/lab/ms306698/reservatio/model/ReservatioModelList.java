@@ -10,8 +10,13 @@ import pl.polsl.lab.ms306698.reservatio.exceptions.IndexOutOfRangeException;
  * Represents a list of hotel models for the reservation system.
  * Provides methods to load hotel data from a file and manage the list of hotels.
  * Allows retrieval of individual hotels by index and adding new hotels to the list.
+ * <p>
+ * This class serves as the data model in the MVC (Model-View-Controller) pattern
+ * for the Reservatio application, where hotel information is stored and managed.
+ * </p>
  * 
  * @author ms306698
+ * @version 1.0
  */
 public class ReservatioModelList {
     

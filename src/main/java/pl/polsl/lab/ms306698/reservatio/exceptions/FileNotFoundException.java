@@ -5,11 +5,13 @@ package pl.polsl.lab.ms306698.reservatio.exceptions;
  * This custom exception is used to signal issues related to missing files
  * within the application, such as when trying to read data from a non-existent file.
  * It extends the standard {@link Exception} class.
- * 
+ * <p>
  * This exception can be created with a default message, a custom message,
  * or a custom message along with a cause.
+ * </p>
  * 
  * @author ms306698
+ * @version 1.0
  */
 public class FileNotFoundException extends Exception {
 
