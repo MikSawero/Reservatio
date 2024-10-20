@@ -37,6 +37,12 @@ public class ReservatioController {
         this.processUserInput();  
     }
     
+    /**
+     * Sets the model list by loading hotel data from the specified file.
+     * Repeatedly prompts the user for a valid file name until the file is found.
+     * 
+     * @param filename the name of the file used to load the hotel data.
+     */
     public void setModelList(String filename){
         while (true) {
             try {

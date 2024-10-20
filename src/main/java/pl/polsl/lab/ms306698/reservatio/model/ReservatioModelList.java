@@ -29,6 +29,7 @@ public class ReservatioModelList {
      * Constructs a {@code ReservatioModelList} and loads hotel data from the specified file.
      * 
      * @param filename the name of the file containing hotel data
+     * @throws FileNotFoundException if the specified file cannot be found
      */
     public ReservatioModelList(String filename) throws FileNotFoundException {
         setHotelList(filename);
@@ -36,17 +37,17 @@ public class ReservatioModelList {
     
     /**
      * Sets the hotel list by reading data from the specified file.
-     * If the file is not found, prompts the user to enter a valid filename.
+     * If the file is not found, an exception is thrown.
      * 
      * @param filename the name of the file containing hotel data
+     * @throws FileNotFoundException if the specified file cannot be found
      */
-    public void setHotelList(String filename) throws FileNotFoundException{
+    public void setHotelList(String filename) throws FileNotFoundException {
         Scanner scanner = new Scanner(System.in);
         FileReader file_reader;
-        try{
+        try {
             file_reader = new FileReader(filename);
-        } catch (java.io.FileNotFoundException e)
-        {
+        } catch (java.io.FileNotFoundException e) {
             throw new FileNotFoundException("Something went wrong...");
         }
 
@@ -61,6 +62,9 @@ public class ReservatioModelList {
      * @throws IndexOutOfRangeException if the index is out of range
      */
     public ReservatioModel getHotel(int index) throws IndexOutOfRangeException {
+        if (index < 0 || index >= hotelList.size()) {
+            throw new IndexOutOfRangeException("Index out of range");
+        }
         return hotelList.get(index);
     }
     

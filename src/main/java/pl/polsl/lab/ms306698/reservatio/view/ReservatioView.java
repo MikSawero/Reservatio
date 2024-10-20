@@ -69,7 +69,7 @@ public class ReservatioView {
     }
     
     /**
-     * Retrieves user input from the console.
+     * Retrieves user input from the console as an integer.
      * Reads a line from the user and parses it to an integer.
      * 
      * @return the user's input as an integer
@@ -80,9 +80,15 @@ public class ReservatioView {
         return Integer.parseInt(user_choice.nextLine());
     }
     
-    public String getUserStringInput(){
+    /**
+     * Retrieves user input from the console as a string.
+     * Reads a line from the user and returns it as a string.
+     * 
+     * @return the user's input as a string
+     */
+    public String getUserStringInput() {
         Scanner userStringInput = new Scanner(System.in);
-        return userStringInput.nextLine().toString();
+        return userStringInput.nextLine();
     }
     
     /**
@@ -91,6 +97,6 @@ public class ReservatioView {
      */
     public void clearUserScreen() {
         System.out.print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
-                + "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+                + "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
     }
 }
