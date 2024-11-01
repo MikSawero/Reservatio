@@ -1,8 +1,7 @@
 package pl.polsl.lab.ms306698.reservatio.controller;
 
-import java.io.FileReader;
-import pl.polsl.lab.ms306698.reservatio.exceptions.FileNotFoundException;
-import pl.polsl.lab.ms306698.reservatio.exceptions.IndexOutOfRangeException;
+import pl.polsl.lab.ms306698.reservatio.exceptions.*;
+//import pl.polsl.lab.ms306698.reservatio.exceptions.IndexOutOfRangeException;
 import pl.polsl.lab.ms306698.reservatio.model.ReservatioModel;
 import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
 import pl.polsl.lab.ms306698.reservatio.view.ReservatioView;
