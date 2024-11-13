@@ -1,4 +1,4 @@
-package pl.polsl.lab.ms306698.reservatio;
+package pl.polsl.lab.ms306698.reservatio.main;
 
 import pl.polsl.lab.ms306698.reservatio.controller.ReservatioController;
 import pl.polsl.lab.ms306698.reservatio.exceptions.FileNotFoundException;
