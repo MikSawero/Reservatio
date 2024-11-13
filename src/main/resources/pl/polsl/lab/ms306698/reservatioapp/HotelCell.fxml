@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<GridPane fx:id="gridPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="71.0" prefWidth="575.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="380.0" minWidth="-Infinity" prefWidth="126.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="605.0" minWidth="-Infinity" prefWidth="123.0" />
+      <ColumnConstraints maxWidth="386.0" minWidth="-Infinity" prefWidth="137.0" />
+      <ColumnConstraints maxWidth="386.0" minWidth="27.0" prefWidth="42.0" />
+      <ColumnConstraints maxWidth="386.0" minWidth="27.0" prefWidth="66.0" />
+      <ColumnConstraints maxWidth="386.0" minWidth="27.0" prefWidth="87.0" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints minHeight="5.0" prefHeight="10.0" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <ImageView fx:id="image" fitHeight="139.0" fitWidth="126.0" pickOnBounds="true" preserveRatio="true" />
+      <Label fx:id="hotelName" prefHeight="17.0" prefWidth="95.0" text="aaa" textAlignment="CENTER" GridPane.columnIndex="1" />
+      <Label fx:id="street" prefHeight="17.0" prefWidth="90.0" text="bbb" textAlignment="CENTER" GridPane.columnIndex="2" />
+      <Label fx:id="number" text="aaa" GridPane.columnIndex="3" />
+      <Label fx:id="city" text="bbb" GridPane.columnIndex="4" />
+      <Label fx:id="country" text="aaa" GridPane.columnIndex="5" />
+   </children>
+</GridPane>

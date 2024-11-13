@@ -1,13 +1,11 @@
-module reservatio {
-    requires javafx.fxml;
+module pl.polsl.lab.ms306698.reservatioapp {
     requires javafx.controls;
-    requires javafx.graphics;
+    requires javafx.fxml;
+    requires java.base;
+
+    opens pl.polsl.lab.ms306698.reservatioapp.controller to javafx.fxml;
+    opens pl.polsl.lab.ms306698.reservatioapp.view to javafx.fxml;
     
-    
-    opens pl.polsl.lab.ms306698.reservatio.view to javafx.fxml; 
-    
-    exports pl.polsl.lab.ms306698.reservatio.controller;
-    exports pl.polsl.lab.ms306698.reservatio.exceptions;
-    exports pl.polsl.lab.ms306698.reservatio.model;
-    exports pl.polsl.lab.ms306698.reservatio.view;
+    exports pl.polsl.lab.ms306698.reservatioapp;
+    requires lombok;
 }
