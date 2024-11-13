@@ -1,10 +1,7 @@
 package pl.polsl.lab.ms306698.reservatio.main;
 
 import pl.polsl.lab.ms306698.reservatio.controller.ReservatioController;
-import pl.polsl.lab.ms306698.reservatio.exceptions.FileNotFoundException;
-import pl.polsl.lab.ms306698.reservatio.view.ReservatioView;
-import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
-
+import javafx.application.Application;
 /**
  * The main class of the Reservatio application.
  * This class initializes the application and starts the program by creating a controller.
@@ -17,8 +14,11 @@ import pl.polsl.lab.ms306698.reservatio.model.ReservatioModelList;
  * @author ms306698
  * @version 1.0
  */
-public class Reservatio {
+public class Reservatio extends Application{
     
+    @Override
+    public void start(Stage primaryStage){
+    }
     /**
      * The main method that serves as the entry point for the Reservatio application.
      * It accepts a command-line argument for the input file name containing hotel data.
