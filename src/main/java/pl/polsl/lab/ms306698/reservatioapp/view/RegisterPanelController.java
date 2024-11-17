@@ -2,6 +2,7 @@ package pl.polsl.lab.ms306698.reservatioapp.view;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
@@ -20,7 +21,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
-import pl.polsl.lab.ms306698.reservatioapp.exceptions.FileNotFoundException;
 import pl.polsl.lab.ms306698.reservatioapp.model.User;
 import pl.polsl.lab.ms306698.reservatioapp.model.UserList;
 
@@ -28,6 +28,7 @@ import pl.polsl.lab.ms306698.reservatioapp.model.UserList;
  * Controller for the registration panel in the Reservatio application.
  * Handles user interactions for account registration, including
  * input validation and transitioning to the hotel list view upon successful registration.
+ * 
  * <p>
  * This class initializes the registration interface, sets up tooltips,
  * manages keyboard shortcuts, and processes user registration requests.
@@ -60,7 +61,7 @@ public class RegisterPanelController implements Initializable {
     /**
      * Initializes the controller by loading the user list from a file.
      * Prompts the user for the file name if the file is not found.
-     *
+     * 
      * @param url the location used to resolve relative paths for the root object,
      *            or null if the location is not known
      * @param rb  the resources used to localize the root object,
@@ -71,11 +72,11 @@ public class RegisterPanelController implements Initializable {
         boolean wrongFileName = true;
         while (wrongFileName) {
             try {
-                this.userList = new UserList("UserList.txt");
+                this.userList = new UserList();
                 break;
-            } catch (FileNotFoundException e) {
+            } catch (SQLException e) {
                 TextInputDialog dialog = new TextInputDialog();
-                dialog.setTitle("File with User List not Found!");
+                dialog.setTitle("Database with User List not Found!");
                 dialog.setHeaderText("Enter file name");
                 dialog.setContentText("File name: ");
 
@@ -116,19 +117,15 @@ public class RegisterPanelController implements Initializable {
      * Provides shortcuts for focusing on input fields and clicking the register button.
      */
     private void setupKeyboardShortcuts() {
-        // Ctrl + U to focus on login field
         KeyCombination loginShortcut = new KeyCodeCombination(KeyCode.U, KeyCombination.CONTROL_DOWN);
         loginField.getScene().getAccelerators().put(loginShortcut, () -> loginField.requestFocus());
 
-        // Ctrl + P to focus on password field
         KeyCombination passwordShortcut = new KeyCodeCombination(KeyCode.P, KeyCombination.CONTROL_DOWN);
         passwordField.getScene().getAccelerators().put(passwordShortcut, () -> passwordField.requestFocus());
 
-        // Ctrl + Shift + P to focus on password confirmation field
         KeyCombination passwordConfirmShortcut = new KeyCodeCombination(KeyCode.P, KeyCombination.CONTROL_DOWN, KeyCombination.SHIFT_DOWN);
         passwordFieldTwo.getScene().getAccelerators().put(passwordConfirmShortcut, () -> passwordFieldTwo.requestFocus());
 
-        // Ctrl + R to click the register button
         KeyCombination registerShortcut = new KeyCodeCombination(KeyCode.R, KeyCombination.CONTROL_DOWN);
         registerButton.getScene().getAccelerators().put(registerShortcut, () -> registerButton.fire());
     }
@@ -136,7 +133,7 @@ public class RegisterPanelController implements Initializable {
     /**
      * Handles the registration of a new user when the register button is clicked.
      * Validates input, checks if the user already exists, and registers the new user.
-     *
+     * 
      * @param event the event that triggered this method
      */
     @FXML
@@ -147,7 +144,7 @@ public class RegisterPanelController implements Initializable {
         if (!passwordFieldTwo.getText().equals(password)) {
             userExistsLabel.setVisible(false);
             passwordsNotEqual.setVisible(true);
-        } else if (userList.getUser(username) != null || username.isEmpty() || password.isEmpty()) {
+        } else if (userList.findUserByUsername(username) != null || username.isEmpty() || password.isEmpty()) {
             passwordsNotEqual.setVisible(false);
             userExistsLabel.setVisible(true);
         } else {
@@ -159,7 +156,7 @@ public class RegisterPanelController implements Initializable {
     /**
      * Switches the view to the hotel list after successful registration.
      * Loads the hotel list view and updates the current user in the controller.
-     *
+     * 
      * @param givenUsername the username of the newly registered user
      */
     private void switchToHotelListView(String givenUsername) {
@@ -169,7 +166,7 @@ public class RegisterPanelController implements Initializable {
 
             HotelListViewController hotelListViewController = loader.getController();
             if (hotelListViewController != null) {
-                hotelListViewController.setCurrentUser(userList.getUser(givenUsername));
+                hotelListViewController.setCurrentUser(userList.findUserByUsername(givenUsername).orElse(null));
                 hotelListViewController.refreshLabels();
             }
 

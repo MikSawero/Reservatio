@@ -1,8 +1,10 @@
 pl\polsl\lab\ms306698\reservatioapp\view\RegisterPanelController.class
 pl\polsl\lab\ms306698\reservatioapp\model\UserList.class
+pl\polsl\lab\ms306698\reservatioapp\model\UserService.class
 pl\polsl\lab\ms306698\reservatioapp\view\HotelCellController.class
 pl\polsl\lab\ms306698\reservatioapp\exceptions\FileNotFoundException.class
 pl\polsl\lab\ms306698\reservatioapp\App.class
+pl\polsl\lab\ms306698\reservatioapp\controller\ReservatioDataBaseController.class
 pl\polsl\lab\ms306698\reservatioapp\controller\ReservatioController.class
 pl\polsl\lab\ms306698\reservatioapp\view\LoginPanelController.class
 module-info.class

@@ -9,4 +9,4 @@ package pl.polsl.lab.ms306698.reservatioapp.model;
  * 
  * @author ms306698
  */
-public record User(String userLogin, String userPassword){};
+public record User(String username, String password){};

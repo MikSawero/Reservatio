@@ -204,7 +204,7 @@ public class HotelListViewController implements Initializable {
      */
     public void refreshLabels() {
         if (currentUser != null) {
-            username.setText(currentUser.userLogin());
+            username.setText(currentUser.username());
             loginOption.setText("Wyloguj się"); // Update button text for logged-in state
         } else {
             username.setText("Guest"); // Default username

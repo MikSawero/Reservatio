@@ -1,82 +1,48 @@
 package pl.polsl.lab.ms306698.reservatioapp.model;
 
-import java.io.FileReader;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
-import pl.polsl.lab.ms306698.reservatioapp.exceptions.FileNotFoundException;
+import java.util.Optional;
+import pl.polsl.lab.ms306698.reservatioapp.controller.ReservatioDataBaseController;
 
 /**
  * The UserList class manages a list of users for the application.
- * It is responsible for loading user data from a specified file,
- * scanning for user entries, and providing access to user information.
- * 
- * <p>
- * This class maintains a static list of User objects, which can be 
- * manipulated through various methods.
- * </p>
+ * It is responsible for loading user data from the database and providing access to user information.
+ * This class implements the UserService interface.
  * 
  * @author ms306698
  */
-public class UserList {
-    /** A static list containing User objects. */
-    public static List<User> userList = new ArrayList<>();
+public class UserList implements UserService {
+
+    /** A list containing User objects. */
+    private List<User> userList = new ArrayList<>();
+    
+    private ReservatioDataBaseController dbController = new ReservatioDataBaseController();
     
     /**
      * Constructs a UserList object and initializes the user list
-     * by reading user data from the specified file.
+     * by reading user data from the database.
      *
-     * @param filename the name of the file from which to read user data.
-     * @throws FileNotFoundException if the specified file cannot be found.
+     * @throws SQLException if the database cannot be accessed or an error occurs during data retrieval.
      */
-    public UserList(String filename) throws FileNotFoundException {
-        setUserList(filename);
+    public UserList() throws SQLException {
+        setUserList();
     }
 
     /**
-     * Sets the user list by reading user data from the specified file.
+     * Sets the user list by retrieving user data from the database.
      *
-     * @param filename the name of the file containing user data.
-     * @throws FileNotFoundException if the specified file cannot be found.
+     * @throws SQLException if the database cannot be accessed or an error occurs during data retrieval.
      */
-    private void setUserList(String filename) throws FileNotFoundException {
+    private void setUserList() throws SQLException {
         try {
-            FileReader file_reader = new FileReader(filename);
-            scanForUsers(file_reader);
-        } catch (java.io.FileNotFoundException ex) {
-            throw new FileNotFoundException();
+            userList = dbController.selectUsers();
+        } catch (SQLException ex) {
+            throw new SQLException("Error retrieving users from the database.", ex);
         }
     }
 
-    /**
-     * Scans the provided FileReader for user entries and processes each user.
-     *
-     * @param reader the FileReader from which to read user data.
-     */
-    private void scanForUsers(FileReader reader) {
-        Scanner input = new Scanner(reader);
-        while (input.hasNextLine()) {
-            scanUser(input);
-        }
-        input.close(); // Close the scanner to free resources
-    }
-
-    /**
-     * Scans a single line of user data and adds the corresponding User
-     * object to the user list.
-     *
-     * @param input the Scanner used to read user data.
-     */
-    private void scanUser(Scanner input) {
-        String data = input.nextLine();
-        String[] result = data.split("\\, ");
-        String userLogin = result[0];
-        String userPassword = result[1];
-          
-        User user = new User(userLogin, userPassword);
-        this.addToUserList(user);        
-    }
-    
     /**
      * Adds a User object to the user list.
      *
@@ -96,20 +62,38 @@ public class UserList {
     }
 
     /**
-     * Retrieves a User object based on the provided login.
+     * Finds a user by their username.
      *
-     * @param pLogin the login of the user to be retrieved.
-     * @return the User object if found, or null if not found.
+     * @param username the username of the user to be searched.
+     * @return an Optional containing the user if found, or an empty Optional if not found.
      */
-    public User getUser(String pLogin) {
-        for (User u : userList) {
-            if (u.userLogin().equals(pLogin)) {
-                return u;
-            }
-        }
-        return null;
+    @Override
+    public Optional<User> findUserByUsername(String username) {
+        return userList.stream()
+                       .filter(user -> user.username().equals(username))
+                       .findFirst();
     }
-    public List<User> getUserList(){
+
+    /**
+     * Validates a user's credentials by comparing the username and password.
+     *
+     * @param username the username of the user.
+     * @param password the password of the user.
+     * @return true if the username and password match a user in the list, false otherwise.
+     */
+    @Override
+    public boolean validateUser(String username, String password) {
+        return findUserByUsername(username)
+                .map(user -> user.password().equals(password))
+                .orElse(false);
+    }
+
+    /**
+     * Retrieves the list of users.
+     *
+     * @return a list of User objects.
+     */
+    public List<User> getUserList() {
         return this.userList;
     }
 }
