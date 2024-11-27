@@ -5,6 +5,7 @@ module pl.polsl.lab.ms306698.reservatioapp {
     requires java.sql;
     requires lombok;
 
+
     opens pl.polsl.lab.ms306698.reservatioapp.controller to javafx.fxml;
     opens pl.polsl.lab.ms306698.reservatioapp.view to javafx.fxml;
     

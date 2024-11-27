@@ -1,0 +1,90 @@
+Aleja Gwiazd, Porzeczkowa, 25, 5, Gliwice, Polska, 48-100
+Promenada, Porzeczkowa, 27, 3, Gliwice, Polska, 48-100
+Luxior, Porzeczkowa, 30, 17, Gliwice, Polska, 48-100
+Skok w przyszłość, Porzeczkowa, 19, 6, Gliwice, Polska, 48-100
+Hotel Słoneczny, Lipowa, 15, 4, Wrocław, Polska, 50-002
+Gwiazda Północy, Słoneczna, 11, 7, Warszawa, Polska, 00-001
+Apartamenty Śląskie, Winna, 18, 2, Kraków, Polska, 31-010
+Hotel Marzenie, Jagodowa, 20, 10, Gdańsk, Polska, 80-001
+Pensjonat Radość, Poziomkowa, 5, 1, Lublin, Polska, 20-001
+Willa Elegancja, Różana, 9, 8, Poznań, Polska, 60-101
+Hotel Tęcza, Słoneczna, 3, 4, Szczecin, Polska, 70-001
+Magnolia Inn, Klonowa, 12, 5, Łódź, Polska, 90-001
+Zielona Oaza, Jesionowa, 14, 12, Rzeszów, Polska, 35-001
+Hotel Nostalgia, Zimowa, 8, 3, Bydgoszcz, Polska, 85-001
+Willa Komfort, Wiosenna, 6, 2, Katowice, Polska, 40-001
+Pensjonat Bajka, Malinowa, 4, , Opole, Polska, 45-001
+Hotel Spokój, Brzozowa, 22, , Toruń, Polska, 87-100
+Zacisze, Lipowa, 10, 6, Gdynia, Polska, 81-001
+Willa Przystań, Ogrodowa, 13, , Koszalin, Polska, 75-001
+Pensjonat Las, Akacjowa, 7, 5, Białystok, Polska, 15-001
+Hotel Złote Piaski, Plażowa, 16, , Sopot, Polska, 81-701
+Hotel Miły Poranek, Jutrzenki, 2, , Zielona Góra, Polska, 65-001
+Hotel Widok, Górska, 5, 3, Karpacz, Polska, 58-540
+Hotel Zakątek, Leśna, 9, , Zakopane, Polska, 34-500
+Hotel Bałtycki, Morska, 17, , Kołobrzeg, Polska, 78-100
+Hotel Spokojny Sen, Słoneczna, 1, , Łomża, Polska, 18-400
+Hotel Wschód, Jasna, 12, 7, Biała Podlaska, Polska, 21-500
+Pensjonat Północ, Polarna, 8, , Olsztyn, Polska, 10-001
+Pensjonat Błękitna Laguna, Nabrzeżna, 14, , Międzyzdroje, Polska, 72-500
+Hotel Pod Lasem, Bukowa, 6, , Piła, Polska, 64-920
+Hotel Mazurski, Jeziorna, 3, , Giżycko, Polska, 11-500
+Willa Wiosenna, Wiosenna, 7, , Bielsko-Biała, Polska, 43-300
+Pensjonat Letni, Letnia, 2, , Jelenia Góra, Polska, 58-500
+Hotel Morza Szum, Nadmorska, 11, , Świnoujście, Polska, 72-600
+Zielone Wzgórza, Szafirowa, 18, 4, Rybnik, Polska, 44-200
+Willa Spokój, Cisowa, 15, , Tychy, Polska, 43-100
+Hotel Zacisze, Dolina, 16, , Częstochowa, Polska, 42-200
+Hotel Orzeł, Skalna, 5, , Zakopane, Polska, 34-500
+Willa Widokowa, Panorama, 10, , Kłodzko, Polska, 57-300
+Hotel Morska Bryza, Wodna, 7, 1, Gdynia, Polska, 81-345
+Pensjonat Przytulny, Słowiańska, 8, , Leszno, Polska, 64-100
+Pensjonat Zielony Zakątek, Dębowa, 13, , Chorzów, Polska, 41-500
+Hotel Wodospad, Wodospadowa, 19, , Wisła, Polska, 43-460
+Willa Jesienna, Jesienna, 9, , Gliwice, Polska, 44-100
+Hotel Dworzec, Kolejowa, 4, , Poznań, Polska, 60-002
+Pensjonat Złota Jesień, Jesionowa, 10, , Łódź, Polska, 90-245
+Hotel Nad Jeziorem, Jeziorna, 22, , Iława, Polska, 14-200
+Zielony Zakątek, Leśna, 1, , Radom, Polska, 26-600
+Pensjonat Urocza Dolina, Urocza, 2, , Białystok, Polska, 15-300
+Hotel Dolina Rzeki, Nadbrzeżna, 11, , Sandomierz, Polska, 27-600
+Pensjonat Luksus, Luksusowa, 12, , Lublin, Polska, 20-700
+Hotel Łąka, Łąkowa, 5, , Kalisz, Polska, 62-800
+Willa Pod Różą, Różana, 8, , Płock, Polska, 09-400
+Hotel Złota Polana, Polna, 13, 3, Bydgoszcz, Polska, 85-100
+Hotel Starówka, Stary Rynek, 21, , Toruń, Polska, 87-100
+Pensjonat Pod Gwiazdami, Gwiaździsta, 6, , Zielona Góra, Polska, 65-200
+Hotel Promienny, Promienna, 18, 4, Kraków, Polska, 31-001
+Pensjonat Elegancja, Elegancka, 17, , Koszalin, Polska, 75-010
+Hotel Blisko Lasu, Leśna, 3, , Konin, Polska, 62-500
+Willa Panorama, Wzgórze, 2, , Rzeszów, Polska, 35-302
+Hotel Piękne Widoki, Widokowa, 20, , Zakopane, Polska, 34-500
+Pensjonat Cichy Las, Sosnowa, 6, , Tczew, Polska, 83-110
+Hotel Na Skraju, Skrajna, 7, , Pabianice, Polska, 95-200
+Willa Mazurska, Mazurska, 16, , Suwałki, Polska, 16-400
+Hotel Uśmiech, Radosna, 4, 1, Białystok, Polska, 15-200
+Pensjonat Rybakówka, Rybna, 14, , Bielsko-Biała, Polska, 43-301
+Hotel Sosnowy Las, Lesna, 5, , Ostrów Wielkopolski, Polska, 63-400
+Pensjonat Poranna Rosa, Różana, 2, , Piotrków Trybunalski, Polska, 97-300
+Hotel Śnieżka, Górczyna, 18, , Świdnica, Polska, 58-100
+Pensjonat Świerkowy Las, Świerkowa, 19, , Nowy Sącz, Polska, 33-300
+Willa Przedwiośnie, Wiosenna, 10, , Sosnowiec, Polska, 41-200
+Hotel Zielony Brzeg, Brzegowa, 12, , Opole, Polska, 45-001
+Pensjonat Dąbrowa, Dębowa, 8, , Jaworzno, Polska, 43-600
+Hotel Rajski Zakątek, Rajska, 3, , Gdynia, Polska, 81-430
+Willa Zaciszna, Zaciszna, 6, , Włocławek, Polska, 87-800
+Hotel Przyjemny Sen, Nocna, 14, , Sieradz, Polska, 98-200
+Pensjonat Zielona Polana, Zielona, 22, , Łomża, Polska, 18-400
+Hotel Nad Rzeką, Rzeczna, 17, , Tarnów, Polska, 33-100
+Pensjonat Leśny Zakątek, Leśna, 3, , Grudziądz, Polska, 86-300
+Willa Pod Lipą, Lipowa, 19, , Bydgoszcz, Polska, 85-600
+Hotel Wschodząca Gwiazda, Gwiaździsta, 7, , Kraków, Polska, 30-348
+Pensjonat Czar Miasta, Miejska, 10, , Nowy Targ, Polska, 34-400
+Willa Nadzieja, Słoneczna, 8, , Piekary Śląskie, Polska, 41-940
+Hotel Na Skraju Lasu, Leśna, 4, , Gorzów Wielkopolski, Polska, 66-400
+Pensjonat Złota Jesień, Jesionowa, 9, , Lublin, Polska, 20-900
+Hotel Złoty Widok, Widokowa, 13, 3, Wałbrzych, Polska, 58-300
+Pensjonat Cisza, Cicha, 15, , Bolesławiec, Polska, 59-700
+Pensjonat Sosnowy, Sosnowa, 12, , Głogów, Polska, 67-200
+Pensjonat Uroczysko, Uroczysko, 5, , Zgorzelec, Polska, 59-900
+Willa Urokliwa, Urokliwa, 11, , Legnica, Polska, 59-200

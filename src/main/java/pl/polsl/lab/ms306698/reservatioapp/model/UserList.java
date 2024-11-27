@@ -29,6 +29,10 @@ public class UserList implements UserService {
     public UserList() throws SQLException {
         setUserList();
     }
+    
+    public UserList(List<User> pUserList){
+        userList = pUserList;
+    }
 
     /**
      * Sets the user list by retrieving user data from the database.
@@ -36,11 +40,7 @@ public class UserList implements UserService {
      * @throws SQLException if the database cannot be accessed or an error occurs during data retrieval.
      */
     private void setUserList() throws SQLException {
-        try {
-            userList = dbController.selectUsers();
-        } catch (SQLException ex) {
-            throw new SQLException("Error retrieving users from the database.", ex);
-        }
+        userList = dbController.selectUsers();
     }
 
     /**
@@ -50,6 +50,7 @@ public class UserList implements UserService {
      */
     public void addToUserList(User pUser) {
         userList.add(pUser);
+        dbController.insertUser(pUser.username(), pUser.password());
     }
 
     /**
@@ -57,8 +58,9 @@ public class UserList implements UserService {
      *
      * @param pUser the User object to be removed.
      */
-    private void removeUserFromList(User pUser) {
+    public void removeUserFromList(User pUser) {
         userList.remove(pUser);
+        dbController.deleteUser(pUser.username());
     }
 
     /**

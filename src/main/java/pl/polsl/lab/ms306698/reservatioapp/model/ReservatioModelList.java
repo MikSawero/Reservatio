@@ -40,6 +40,10 @@ public class ReservatioModelList {
     public ReservatioModelList(String filename) throws FileNotFoundException {
         setHotelList(filename);
     }
+
+    public ReservatioModelList(ArrayList<ReservatioModel> pHotelList) {
+        hotelList = pHotelList;
+    }
     
     /**
      * Sets the hotel list by reading data from the specified file.

@@ -94,6 +94,25 @@ public class ReservatioDataBaseController {
         }
         return true;
     }
+    
+    /**
+     * Delets a user from the users table in the database.
+     * 
+     * @param username the username of the deleting user.
+     * @return true if the user was successfully deleted, false otherwise.
+     */
+    public boolean deleteUser(String username) {
+        try {
+            PreparedStatement prepStmt = conn.prepareStatement("DELETE FROM users WHERE username = ?");
+            prepStmt.setString(1, username);
+            prepStmt.execute();
+        } catch (SQLException e) {
+            System.err.println("Error deleting user.");
+            e.printStackTrace();
+            return false;
+        }
+        return true;
+    }
 
     /**
      * Retrieves all users from the users table in the database.
