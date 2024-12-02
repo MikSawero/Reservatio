@@ -12,6 +12,8 @@ import pl.polsl.lab.ms306698.reservatioapp.controller.ReservatioDataBaseControll
  * This class implements the UserService interface.
  * 
  * @author ms306698
+ * @version 1.0
+ * 
  */
 public class UserList implements UserService {
 

@@ -8,5 +8,9 @@ package pl.polsl.lab.ms306698.reservatioapp.model;
  * </p>
  * 
  * @author ms306698
+ * @version 1.0
+ * 
+ * @param username the username of the user
+ * @param password the password of the user
  */
-public record User(String username, String password){};
+public record User(String username, String password) {}

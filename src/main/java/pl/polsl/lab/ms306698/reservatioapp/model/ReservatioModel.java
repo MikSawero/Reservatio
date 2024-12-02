@@ -13,7 +13,21 @@ package pl.polsl.lab.ms306698.reservatioapp.model;
  * @author ms306698
  * @version 1.0
  * 
+ * @param hotelName       the name of the hotel
+ * @param street          the street name of the hotel
+ * @param homeNumber      the house number of the hotel
+ * @param apartmentNumber the apartment number (if applicable)
+ * @param city            the city where the hotel is located
+ * @param country         the country where the hotel is located
+ * @param postalCode      the postal code of the hotel
  */
-public record ReservatioModel(String hotelName, String street,
-                            String homeNumber, String apartmentNumber,
-                            String city, String country, String postalCode){};
+public record ReservatioModel(
+    String hotelName, 
+    String street,
+    String homeNumber, 
+    String apartmentNumber,
+    String city, 
+    String country, 
+    String postalCode
+) {}
+

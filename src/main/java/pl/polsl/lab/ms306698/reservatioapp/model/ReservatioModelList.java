@@ -43,6 +43,7 @@ public class ReservatioModelList {
 
     public ReservatioModelList(ArrayList<ReservatioModel> pHotelList) {
         hotelList = pHotelList;
+        totalHotels = pHotelList.size();
     }
     
     /**
@@ -96,7 +97,7 @@ public class ReservatioModelList {
      * 
      * @param reader the {@code FileReader} used to read hotel data from the file
      */
-    private void scanForHotels(FileReader reader) {
+    public void scanForHotels(FileReader reader) {
         Scanner input = new Scanner(reader);
         while (input.hasNextLine()) {
             scanHotel(input);

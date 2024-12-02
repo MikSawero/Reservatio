@@ -34,7 +34,6 @@ public class ReservatioDataBaseController {
      * Constructs a ReservatioDataBaseController object and initializes the connection 
      * to the SQLite database.
      * 
-     * @throws SQLException if the connection cannot be established.
      */
     public ReservatioDataBaseController() {
         try {
@@ -83,7 +82,7 @@ public class ReservatioDataBaseController {
      */
     public boolean insertUser(String username, String password) {
         try {
-            PreparedStatement prepStmt = conn.prepareStatement("INSERT INTO users VALUES (NULL, ?, ?);");
+            PreparedStatement prepStmt = conn.prepareStatement("INSERT INTO users VALUES (?, ?);");
             prepStmt.setString(1, username);
             prepStmt.setString(2, password);
             prepStmt.execute();
@@ -118,7 +117,7 @@ public class ReservatioDataBaseController {
      * Retrieves all users from the users table in the database.
      * 
      * @return a list of User objects representing all users in the database.
-     * @throws SQLException if an error occurs while accessing the database.
+     * @throws java.sql.SQLException if an error occurs while accessing the database.
      */
     public List<User> selectUsers() throws SQLException {
         List<User> users = new LinkedList<>();
