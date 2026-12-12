@@ -1,1 +1,11 @@
 /target/
+*.jar
+*.db
+*.sqlite
+*.sqlite3
+nb-configuration.xml
+nbactions.xml
+.nb-gradle/
+.idea/
+.vscode/
+*.iml
